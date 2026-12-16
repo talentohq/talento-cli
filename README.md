@@ -50,7 +50,7 @@ nix run github:talentohq/talento-cli/v1.0.14 -- version
 
 ### Go
 
-You need [Go](https://go.dev/doc/install) 1.26.7 or newer.
+You need [Go](https://go.dev/doc/install) 1.26.12 or newer.
 
 ```sh
 go install github.com/talentohq/talento-cli/cmd/talento@v1.0.14
