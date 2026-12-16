@@ -15,6 +15,18 @@ Keep the two sides separate:
   Use that command when the deal should be invoiced.
 - Pass line data exactly through the command schema. Do not calculate tax, discounts, withholdings,
   totals, or legal status yourself; use Talento's preview/result.
+- `talento purchases create-purchase-invoice` accepts either `--total` alone or `--lines` (one VAT
+  breakdown line per rate; when `--lines` is passed, Talento calculates the total), plus
+  `--invoice-number` and `--purchase-regime` (`domestic`, `reverse_charge`, `intra_eu`, `import`,
+  `exempt`). `edit-purchase-invoice` also accepts `--invoice-number` and `--purchase-regime`.
+- Customers, providers, and sales invoices accept `--preferred-payment-method` (`bank_transfer` or
+  `credit_card`); customers and providers also accept `--payment-terms-days`,
+  `--payment-request-day`, and `--payment-notes`. Omitting `--preferred-payment-method` on an invoice
+  copies the customer's preference.
+- `talento reports accounting` reads the accounting ledger (read-only): `income_statement`,
+  `balance_sheet`, `vat_summary`, or `account_balance` (requires digit-prefix `--account-code`).
+  Dates default to the current calendar year up to today; pass `--entity-name` when the account has
+  several legal companies.
 - Invoice sending is available only if the live command exists. Because it communicates outside the
   company, carefully present any preview and confirm only with explicit authorization.
 - Purchase-order transitions and purchase-invoice updates must preserve the lifecycle returned by

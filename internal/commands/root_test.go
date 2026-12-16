@@ -86,6 +86,7 @@ func TestHelpGroupsTopicsAndExamples(t *testing.T) {
 		"Coding-agent integration:", "Maintenance and shell support:",
 		"Additional help topics:", "talento output", "talento exit-codes",
 		"talento people list --name Ana", "projects      List, create, update, and delete projects.",
+		"messages      Post discussion messages on records you can access.",
 	} {
 		if !strings.Contains(stdout.String(), want) {
 			t.Fatalf("root help lacks %q:\n%s", want, stdout.String())

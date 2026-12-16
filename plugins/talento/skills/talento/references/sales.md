@@ -27,8 +27,16 @@ coverage. Use returned expected/actual amounts and dates; identify incomplete or
 - Qualify a lead with `talento leads qualify`. Disqualify with `talento leads disqualify` and the
   reason the command requires. Qualification does not convert the lead.
 - A contact belongs to a customer or a provider. Pass the company the user named.
+- `talento contacts list`, `talento leads list`, and `talento opportunities list` accept
+  `--custom-field-filters` and `--custom-field-sort` for tracked scalar custom fields (boolean,
+  date, time, datetime, string, text, number, currency). Always pass the Field UUID from
+  `talento crm list-crm-custom-fields`, not the integer ID. Currency filters other than `blank` or
+  `present` require `currency_code`.
 - Opportunity lists accept owner, rotting, and expected-close filters. Create and update accept an
-  owner and product lines. The deal calculates totals.
+  owner, a contact at the customer (`--contact-name` / `--contact-id`, or `--clear-contact` on
+  update), and product lines. The deal calculates totals.
+- Customers and providers accept payment preferences (`--preferred-payment-method`,
+  `--payment-terms-days`, `--payment-request-day`, `--payment-notes`).
 - `talento opportunities convert-to-invoice` turns a won opportunity into a draft sales invoice
   after a preview. Use that command when the deal should be invoiced.
 - `talento crm dashboard` briefs overview, pipeline, or performance from the figures Talento returns.

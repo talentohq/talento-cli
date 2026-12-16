@@ -1,7 +1,7 @@
 {
   "manifest_version": 1,
   "snapshot_version": 1,
-  "snapshot_sha256": "2bf2c0e6db636c93e9a868c81e6577afaf8022cfad4708295f2dbfcb0a369d01",
+  "snapshot_sha256": "47be1a2e6a72e98c693d272ef292ab02abab77ca73a68411ccf71e929f49a6cf",
   "endpoint": "https://mcp.talentohq.com/mcp",
   "tools": [
     {
@@ -81,6 +81,12 @@
       "domain": "people",
       "command": "list",
       "read_only": true
+    },
+    {
+      "tool": "create_employee",
+      "domain": "people",
+      "command": "create",
+      "read_only": false
     },
     {
       "tool": "list_employee_tasks",
@@ -176,6 +182,12 @@
       "tool": "create_goal_status_update",
       "domain": "goals",
       "command": "status-update",
+      "read_only": false
+    },
+    {
+      "tool": "create_message",
+      "domain": "messages",
+      "command": "create",
       "read_only": false
     },
     {
@@ -419,6 +431,12 @@
       "read_only": true
     },
     {
+      "tool": "list_training_categories",
+      "domain": "trainings",
+      "command": "categories",
+      "read_only": true
+    },
+    {
       "tool": "get_training",
       "domain": "trainings",
       "command": "get",
@@ -527,9 +545,183 @@
       "read_only": false
     },
     {
+      "tool": "unarchive_training",
+      "domain": "trainings",
+      "command": "unarchive-training",
+      "read_only": false
+    },
+    {
       "tool": "duplicate_training_as_draft",
       "domain": "trainings",
       "command": "duplicate-training-as-draft",
+      "read_only": false
+    },
+    {
+      "tool": "add_training_contributor",
+      "domain": "trainings",
+      "command": "contributor-add",
+      "read_only": false
+    },
+    {
+      "tool": "remove_training_contributor",
+      "domain": "trainings",
+      "command": "contributor-remove",
+      "read_only": false
+    },
+    {
+      "tool": "decide_training_approval",
+      "domain": "trainings",
+      "command": "approval-decide",
+      "read_only": false
+    },
+    {
+      "tool": "list_training_events",
+      "domain": "trainings",
+      "command": "events",
+      "read_only": true
+    },
+    {
+      "tool": "get_training_event",
+      "domain": "trainings",
+      "command": "event",
+      "read_only": true
+    },
+    {
+      "tool": "create_training_event",
+      "domain": "trainings",
+      "command": "event-create",
+      "read_only": false
+    },
+    {
+      "tool": "update_training_event",
+      "domain": "trainings",
+      "command": "event-update",
+      "read_only": false
+    },
+    {
+      "tool": "delete_training_event",
+      "domain": "trainings",
+      "command": "event-delete",
+      "read_only": false
+    },
+    {
+      "tool": "publish_training_event",
+      "domain": "trainings",
+      "command": "event-publish",
+      "read_only": false
+    },
+    {
+      "tool": "cancel_training_event",
+      "domain": "trainings",
+      "command": "event-cancel",
+      "read_only": false
+    },
+    {
+      "tool": "list_training_participants",
+      "domain": "trainings",
+      "command": "participants",
+      "read_only": true
+    },
+    {
+      "tool": "register_training_participants",
+      "domain": "trainings",
+      "command": "participants-register",
+      "read_only": false
+    },
+    {
+      "tool": "update_training_participant_enrollments",
+      "domain": "trainings",
+      "command": "enrollments-update",
+      "read_only": false
+    },
+    {
+      "tool": "record_training_participant_outcomes",
+      "domain": "trainings",
+      "command": "outcomes-record",
+      "read_only": false
+    },
+    {
+      "tool": "list_training_plans",
+      "domain": "trainings",
+      "command": "plans",
+      "read_only": true
+    },
+    {
+      "tool": "get_training_plan",
+      "domain": "trainings",
+      "command": "plan",
+      "read_only": true
+    },
+    {
+      "tool": "create_training_plan",
+      "domain": "trainings",
+      "command": "plan-create",
+      "read_only": false
+    },
+    {
+      "tool": "update_training_plan",
+      "domain": "trainings",
+      "command": "plan-update",
+      "read_only": false
+    },
+    {
+      "tool": "delete_training_plan",
+      "domain": "trainings",
+      "command": "plan-delete",
+      "read_only": false
+    },
+    {
+      "tool": "get_training_plan_item",
+      "domain": "trainings",
+      "command": "plan-item",
+      "read_only": true
+    },
+    {
+      "tool": "create_training_plan_item",
+      "domain": "trainings",
+      "command": "plan-item-create",
+      "read_only": false
+    },
+    {
+      "tool": "update_training_plan_item",
+      "domain": "trainings",
+      "command": "plan-item-update",
+      "read_only": false
+    },
+    {
+      "tool": "delete_training_plan_item",
+      "domain": "trainings",
+      "command": "plan-item-delete",
+      "read_only": false
+    },
+    {
+      "tool": "link_training_event_to_plan_item",
+      "domain": "trainings",
+      "command": "event-link-plan-item",
+      "read_only": false
+    },
+    {
+      "tool": "list_training_plan_reviews",
+      "domain": "trainings",
+      "command": "plan-reviews",
+      "read_only": true
+    },
+    {
+      "tool": "create_training_plan_review",
+      "domain": "trainings",
+      "command": "plan-review-create",
+      "read_only": false
+    },
+    {
+      "tool": "update_training_plan_review",
+      "domain": "trainings",
+      "command": "plan-review-update",
+      "read_only": false
+    },
+    {
+      "tool": "delete_training_plan_review",
+      "domain": "trainings",
+      "command": "plan-review-delete",
       "read_only": false
     },
     {
@@ -653,6 +845,12 @@
       "read_only": true
     },
     {
+      "tool": "create_candidate",
+      "domain": "recruitment",
+      "command": "candidate-create",
+      "read_only": false
+    },
+    {
       "tool": "move_candidate",
       "domain": "recruitment",
       "command": "candidate-move",
@@ -662,12 +860,6 @@
       "tool": "rate_candidate",
       "domain": "recruitment",
       "command": "candidate-rate",
-      "read_only": false
-    },
-    {
-      "tool": "create_candidate",
-      "domain": "recruitment",
-      "command": "candidate-create",
       "read_only": false
     },
     {
@@ -689,22 +881,10 @@
       "read_only": false
     },
     {
-      "tool": "get_current_datetime",
-      "domain": "time",
-      "command": "now",
-      "read_only": true
-    },
-    {
       "tool": "get_employee",
       "domain": "people",
       "command": "get",
       "read_only": true
-    },
-    {
-      "tool": "create_employee",
-      "domain": "people",
-      "command": "create",
-      "read_only": false
     },
     {
       "tool": "create_task",
@@ -1079,6 +1259,12 @@
       "read_only": false
     },
     {
+      "tool": "get_accounting_report",
+      "domain": "reports",
+      "command": "accounting",
+      "read_only": true
+    },
+    {
       "tool": "list_opportunities",
       "domain": "opportunities",
       "command": "list",
@@ -1341,6 +1527,12 @@
       "domain": "views",
       "command": "version-create",
       "read_only": false
+    },
+    {
+      "tool": "get_current_datetime",
+      "domain": "time",
+      "command": "now",
+      "read_only": true
     }
   ],
   "resources": [

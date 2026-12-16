@@ -3,8 +3,18 @@ package schema
 import "testing"
 
 func TestDomainForDoesNotTreatReviewAsView(t *testing.T) {
-	if got, want := domainFor("submit_training_for_review"), "trainings"; got != want {
-		t.Fatalf("domainFor(submit_training_for_review) = %q, want %q", got, want)
+	for _, name := range []string{
+		"submit_training_for_review",
+		"list_training_plan_reviews",
+		"create_training_plan_review",
+		"update_training_plan_review",
+		"delete_training_plan_review",
+	} {
+		t.Run(name, func(t *testing.T) {
+			if got, want := domainFor(name), "trainings"; got != want {
+				t.Fatalf("domainFor(%s) = %q, want %q", name, got, want)
+			}
+		})
 	}
 }
 
@@ -64,6 +74,38 @@ func TestNewGatewayToolsMapToStableCommands(t *testing.T) {
 		{"create_customer_category", "customers", "category-create"},
 		{"create_provider_category", "providers", "category-create"},
 		{"list_crm_automation_rules", "crm", "automations"},
+		{"get_accounting_report", "reports", "accounting"},
+		{"create_message", "messages", "create"},
+		{"list_training_categories", "trainings", "categories"},
+		{"unarchive_training", "trainings", "unarchive-training"},
+		{"add_training_contributor", "trainings", "contributor-add"},
+		{"remove_training_contributor", "trainings", "contributor-remove"},
+		{"decide_training_approval", "trainings", "approval-decide"},
+		{"list_training_events", "trainings", "events"},
+		{"get_training_event", "trainings", "event"},
+		{"create_training_event", "trainings", "event-create"},
+		{"update_training_event", "trainings", "event-update"},
+		{"delete_training_event", "trainings", "event-delete"},
+		{"publish_training_event", "trainings", "event-publish"},
+		{"cancel_training_event", "trainings", "event-cancel"},
+		{"link_training_event_to_plan_item", "trainings", "event-link-plan-item"},
+		{"list_training_participants", "trainings", "participants"},
+		{"register_training_participants", "trainings", "participants-register"},
+		{"update_training_participant_enrollments", "trainings", "enrollments-update"},
+		{"record_training_participant_outcomes", "trainings", "outcomes-record"},
+		{"list_training_plans", "trainings", "plans"},
+		{"get_training_plan", "trainings", "plan"},
+		{"create_training_plan", "trainings", "plan-create"},
+		{"update_training_plan", "trainings", "plan-update"},
+		{"delete_training_plan", "trainings", "plan-delete"},
+		{"get_training_plan_item", "trainings", "plan-item"},
+		{"create_training_plan_item", "trainings", "plan-item-create"},
+		{"update_training_plan_item", "trainings", "plan-item-update"},
+		{"delete_training_plan_item", "trainings", "plan-item-delete"},
+		{"list_training_plan_reviews", "trainings", "plan-reviews"},
+		{"create_training_plan_review", "trainings", "plan-review-create"},
+		{"update_training_plan_review", "trainings", "plan-review-update"},
+		{"delete_training_plan_review", "trainings", "plan-review-delete"},
 	}
 	for _, test := range tests {
 		t.Run(test.tool, func(t *testing.T) {

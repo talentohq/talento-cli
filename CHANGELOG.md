@@ -1,5 +1,49 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- `talento trainings categories`, `unarchive-training`, `contributor-add`, `contributor-remove`,
+  and `approval-decide` extend course organization, lifecycle, contributor management, and
+  approval decisions.
+- `talento trainings events`, `event`, `event-create`, `event-update`, `event-delete`,
+  `event-publish`, `event-cancel`, and `event-link-plan-item` manage training events (editions and
+  sessions), including audience targeting and plan-item scheduling.
+- `talento trainings participants`, `participants-register`, `enrollments-update`, and
+  `outcomes-record` manage training event enrollments, waitlist promotion, and completion outcomes.
+- `talento trainings plans`, `plan`, `plan-create`, `plan-update`, `plan-delete`, `plan-item`,
+  `plan-item-create`, `plan-item-update`, `plan-item-delete`, `plan-reviews`,
+  `plan-review-create`, `plan-review-update`, and `plan-review-delete` manage annual training
+  plans, planned actions, and periodic reviews.
+- `talento reports accounting` reads accounting ledger reports (`income_statement`,
+  `balance_sheet`, `vat_summary`, and `account_balance`).
+- `talento messages create` posts discussion messages on accessible records (chat rooms, articles,
+  ideas, assignments, boarding actions, candidates, customers, goals, opportunities, projects,
+  tasks, and training needs).
+- `talento absences create` accepts `--office-name`, `--team-name`, and `--entity-name` for
+  manager/admin group absences (previews before queuing background creation).
+- `talento people list` accepts `--office-name`, `--team-name`, `--entity-name`, and `--page`.
+- `talento schedules shift-create` and `shift-update` accept `--rotation-weeks` and `--end-on`.
+- `talento purchases create-purchase-invoice` and `edit-purchase-invoice` accept
+  `--invoice-number` and `--purchase-regime`; create also accepts `--lines` for VAT tax breakdowns.
+- `talento customers create`/`update`, `talento providers create`/`update`, and
+  `talento invoices create`/`update` accept payment preference fields (`--preferred-payment-method`,
+  and on customers/providers `--payment-terms-days`, `--payment-request-day`, `--payment-notes`).
+- `talento contacts list`, `talento leads list`, and `talento opportunities list` accept
+  `--custom-field-filters` and `--custom-field-sort` for tracked scalar custom fields.
+- `talento opportunities create` and `update` accept `--contact-id` and `--contact-name`; `update`
+  also accepts `--clear-contact`.
+- `talento trainings list` accepts `--authoring-status`, `--external`, `--limit`, and
+  `--training-category-id`; `trainings create` and `update` accept `--feedback-mode` and
+  `--training-category-id`.
+
+### Changed
+
+- `talento tasks list-employee-tasks` accepts `--status postponed`.
+- Refreshed tool descriptions and `openWorldHint` metadata to match the updated Talento MCP
+  gateway snapshot.
+
 ## [1.0.13] - 2026-11-20
 
 ### Added

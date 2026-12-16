@@ -25,7 +25,7 @@ const (
 
 var plannedDomains = []string{
 	"people", "time", "absences", "expenses", "schedules", "appointments",
-	"projects", "tasks", "todos", "documents", "goals", "visibility", "skills", "evaluations",
+	"projects", "tasks", "todos", "messages", "documents", "goals", "visibility", "skills", "evaluations",
 	"surveys", "trainings", "recruitment", "onboarding", "meetings", "crm", "customers",
 	"contacts", "leads", "opportunities", "invoices", "purchases", "providers",
 	"items", "views", "reports",
@@ -41,13 +41,14 @@ var domainDescriptions = map[string]string{
 	"projects":      "List, create, update, and delete projects.",
 	"tasks":         "List and update project tasks and checklists.",
 	"todos":         "Manage the current user's private personal todos.",
+	"messages":      "Post discussion messages on records you can access.",
 	"documents":     "Create documents and inspect document categories.",
 	"goals":         "List goals, comments, status updates, and goal actions.",
 	"visibility":    "Read or change who can see a goal or a project.",
 	"skills":        "Work with skills and competency frameworks.",
 	"evaluations":   "Create evaluations, choose who is evaluated and who evaluates, and inspect results.",
 	"surveys":       "Create surveys, choose who receives them and when, and inspect results.",
-	"trainings":     "Author and manage training content and lifecycle.",
+	"trainings":     "Author courses, run training events and participants, and manage annual training plans.",
 	"recruitment":   "Manage job offers and candidates.",
 	"onboarding":    "Work with onboarding records, templates, and actions.",
 	"meetings":      "Manage reusable question templates for 1:1s and hiring interviews.",
@@ -61,7 +62,7 @@ var domainDescriptions = map[string]string{
 	"providers":     "Find and maintain supplier records.",
 	"items":         "Maintain reusable catalogue items.",
 	"views":         "Edit and preview customizable public-page versions.",
-	"reports":       "Run report-supporting reads and changelog operations.",
+	"reports":       "Read accounting ledger reports and publish changelog entries.",
 }
 
 func NewRoot(snapshotData, manifestData []byte, managedFS fs.FS) (*cobra.Command, *app.App, error) {

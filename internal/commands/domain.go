@@ -96,9 +96,14 @@ var domainExamples = map[string]string{
   talento projects create --name Website
   talento projects update --find-by-name Website --status archived
   talento projects delete --find-by-name Website`,
-	"reports": `  talento reports create-changelog --title "Weekly update" --content "Completed onboarding"`,
+	"messages": `  talento messages create --target-type project --find-by-name Website --body "Design review ready."
+  talento messages create --target-type goal --find-by-name "Increase retention" --body "Syncing with sales tomorrow."`,
+	"reports": `  talento reports accounting --report income_statement --from 2026-01-01 --to 2026-12-31
+  talento reports create-changelog --title "Weekly update" --content "Completed onboarding"`,
 	"trainings": `  talento trainings list --name onboarding --json
-  talento trainings get --training-id 42`,
+  talento trainings categories --json
+  talento trainings events --status published --json
+  talento trainings plans --year 2026 --json`,
 	"meetings": `  talento meetings list --for meetings --json
   talento meetings create --name "First interview — company" --show-in-job-step --job-step-template-names-item "First interview"`,
 }
@@ -106,22 +111,28 @@ var domainExamples = map[string]string{
 var toolExamples = map[string]string{
 	"list_employees": `  talento people list --name Ana
   talento people list --team-id 12 --json`,
-	"create_employee":         `  talento people create --name "Ana López" --email ana@example.com --office-name Madrid --team-name Engineering`,
-	"get_current_datetime":    `  talento time now --agent`,
-	"list_goal_actions":       `  talento goals list-actions --goal-name "Increase retention"`,
-	"create_goal":             `  talento goals create --name "Increase retention" --responsible-name "Ana López"`,
-	"edit_goal":               `  talento goals update --find-by-name "Increase retention" --responsible-name "Ana López"`,
-	"manage_visibility":       `  talento visibility manage --record-type goal --record-name "Increase retention" --add-employees-item "Ana López"`,
-	"list_projects":           `  talento projects list --name Website --response-format detailed`,
-	"create_project":          `  talento projects create --name Website --start-on 2026-11-20`,
-	"edit_project":            `  talento projects update --find-by-name Website --status archived`,
-	"delete_project":          `  talento projects delete --find-by-name Website`,
-	"create_goal_action":      `  talento goals create-action --name "Draft survey" --goal-name "Increase retention"`,
-	"list_absences":           `  talento absences list --start-date 2026-09-01 --end-date 2026-09-30 --status approved`,
-	"create_changelog":        `  talento reports create-changelog --title "Weekly update" --content "Completed onboarding"`,
-	"list_trainings":          `  talento trainings list --name onboarding --json`,
-	"list_meeting_templates":  `  talento meetings list --for meetings --json`,
-	"create_meeting_template": `  talento meetings create --name "First interview — company" --show-in-job-step --job-step-template-names-item "First interview"`,
+	"create_employee":          `  talento people create --name "Ana López" --email ana@example.com --office-name Madrid --team-name Engineering`,
+	"get_current_datetime":     `  talento time now --agent`,
+	"list_goal_actions":        `  talento goals list-actions --goal-name "Increase retention"`,
+	"create_goal":              `  talento goals create --name "Increase retention" --responsible-name "Ana López"`,
+	"edit_goal":                `  talento goals update --find-by-name "Increase retention" --responsible-name "Ana López"`,
+	"manage_visibility":        `  talento visibility manage --record-type goal --record-name "Increase retention" --add-employees-item "Ana López"`,
+	"list_projects":            `  talento projects list --name Website --response-format detailed`,
+	"create_project":           `  talento projects create --name Website --start-on 2026-11-20`,
+	"edit_project":             `  talento projects update --find-by-name Website --status archived`,
+	"delete_project":           `  talento projects delete --find-by-name Website`,
+	"create_message":           `  talento messages create --target-type project --find-by-name Website --body "Design review ready."`,
+	"create_goal_action":       `  talento goals create-action --name "Draft survey" --goal-name "Increase retention"`,
+	"list_absences":            `  talento absences list --start-date 2026-09-01 --end-date 2026-09-30 --status approved`,
+	"get_accounting_report":    `  talento reports accounting --report income_statement --from 2026-01-01 --to 2026-12-31`,
+	"create_changelog":         `  talento reports create-changelog --title "Weekly update" --content "Completed onboarding"`,
+	"list_trainings":           `  talento trainings list --name onboarding --json`,
+	"list_training_categories": `  talento trainings categories --json`,
+	"list_training_events":     `  talento trainings events --status published --json`,
+	"create_training_event":    `  talento trainings event-create --training-id 42 --name "Q1 Onboarding Session" --start-on 2026-03-10`,
+	"list_training_plans":      `  talento trainings plans --year 2026 --json`,
+	"list_meeting_templates":   `  talento meetings list --for meetings --json`,
+	"create_meeting_template":  `  talento meetings create --name "First interview — company" --show-in-job-step --job-step-template-names-item "First interview"`,
 }
 
 func writeToolExecution(talento *app.App, execution *app.ToolExecution) error {

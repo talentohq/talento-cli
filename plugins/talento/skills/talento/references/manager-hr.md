@@ -6,6 +6,8 @@ admin-wide access; inspect the live catalogue and the applied scope.
 ## People and schedules
 
 - Resolve employees by name and verify the returned employee before acting on another person.
+  `talento people list` filters by `--office-name`, `--team-name`, and `--entity-name` (prefer names
+  over numeric IDs) and paginates at 100 people per `--page`.
 - `talento people create` adds a person. Use it when the user asks to add, hire, or register someone, including when `people list` finds nobody. It always returns a preview. Nothing is saved until `talento action confirm`.
 - Ask for an email, or a username and a password. Do not invent either. Pass office, team, manager, start date, NIF or DNI (`--id-code`), and company code (`--custom-code`) when the user gave them. If office or team is omitted and the company has several, the server lists them and creates nothing.
 - Read the preview's contract, working category, and job before confirming. Those are the company's defaults. This command cannot set them, a permission group, or a work schedule. "Default" or "basic" permissions means leave that alone.
@@ -17,6 +19,11 @@ admin-wide access; inspect the live catalogue and the applied scope.
 - Omitting an absence end date files a single day. `--open-ended` leaves the return date blank, and
   only when that category's listing says it can. Pass `--end-on` to close an open absence; that wins
   over `--open-ended`.
+- `talento absences create` also supports manager/admin group mode via `--office-name`,
+  `--team-name`, or `--entity-name` (`--entity-name` may pair with `--office-name` to disambiguate;
+  do not mix `--team-name` with office/entity or mix group and individual targets). Individual mode
+  commits immediately; group mode previews first, defaults to approved, queues background creation
+  on `talento action confirm`, and does not allow `--open-ended`.
 - `talento appointments manage` can approve, decline, cancel, or delete. Delete applies only to an
   appointment that is already cancelled, does not email the guest, and still returns a preview.
 - The schedule catalog and a person's assignment are different writes. List the catalog before naming
@@ -24,6 +31,8 @@ admin-wide access; inspect the live catalogue and the applied scope.
 - `talento schedules category-create`, `category-update`, `pattern-create`, `pattern-update`,
   `set-hours`, `shift-create`, and `shift-update` change that catalog. They preview and wait for
   confirmation. Weekdays on `set-hours` are 0 Sunday through 6 Saturday. Other weekdays stay as they are.
+  Rotating shifts accept `--rotation-weeks` (default 1) and optional `--end-on` (pass an empty
+  string on `shift-update` to clear it).
 - `talento schedules assign` names a category or a rotating shift. A shift with one pattern can omit
   the category. `assignment-update` and `assignment-remove` need the person and the date the
   assignment applies. Omitting the end date on an assignment replaces the current schedule from the
@@ -90,14 +99,12 @@ admin-wide access; inspect the live catalogue and the applied scope.
 - Change a survey audience with `talento surveys update`, and an evaluation audience with
   `talento evaluations update`. Those commands replace the whole audience. Sales invoices stay on
   the invoice commands.
-- Training authoring has draft, review, requested-changes, published, and archived lifecycle states.
-  Use the available lifecycle command and report the returned state; do not claim publication from a
-  review submission. Returning a published course to draft is a lifecycle write, not a delete.
-- Training skill links accept a proficiency (`basic`, `intermediate`, `advanced`, `expert`) via
-  `--skills` JSON. `--skill-ids` still works but new links have no level; prefer `--skills`.
-- A course with `--external` is delivered by an external company or hosted on another platform.
-  It has no in-app lessons. `--external-url` is optional; employees open it when it is set. On
-  update, an empty URL clears it.
+- `talento messages create` posts a discussion message on any accessible record (`chat_room`,
+  `article`, `idea`, `assignment`, `boarding_action`, `candidate`, `customer`, `goal`, `opportunity`,
+  `project`, `task`, or `training_need`). Use `talento goals status-update` for goal progress
+  reports and `talento crm comment-create` for CRM comments.
+- Courses, categories, contributors, approvals, training events, participants, annual training
+  plans, items, and reviews are in [trainings.md](trainings.md).
 - Meeting question templates are reusable 1:1 and hiring-interview prompts, not surveys. List them
   before creating a duplicate set. Deleting a template fails while it still has questions.
 - Onboarding actions that require approval are not complete merely because an update request persisted.

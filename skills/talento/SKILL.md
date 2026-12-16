@@ -26,13 +26,15 @@ Read [references/core.md](references/core.md) before any write, multi-step looku
 Then load only the relevant workflow reference:
 
 - [references/employee.md](references/employee.md) — self-service time, absences, expenses, projects,
-  tasks, todos, goals, who can see a goal or project, and training.
-- [references/manager-hr.md](references/manager-hr.md) — people, schedules, approvals, projects, skills,
-  evaluations, recruitment, onboarding, training, and who can see a goal or project.
+  tasks, todos, messages, goals, who can see a goal or project, and training.
+- [references/manager-hr.md](references/manager-hr.md) — people, schedules, approvals, projects,
+  messages, skills, evaluations, recruitment, onboarding, training, and who can see a goal or project.
+- [references/trainings.md](references/trainings.md) — courses, categories, contributors, approvals,
+  training events, participants, annual training plans, items, and reviews.
 - [references/surveys.md](references/surveys.md) — write a survey, choose who receives it, and turn it on.
 - [references/evaluations.md](references/evaluations.md) — write a performance evaluation from existing competencies or new ones, choose who is evaluated and who evaluates, and turn it on.
 - [references/sales.md](references/sales.md) — customers, contacts, leads, opportunities, and CRM.
-- [references/finance.md](references/finance.md) — invoices, providers, purchase documents, and items.
+- [references/finance.md](references/finance.md) — invoices, providers, purchase documents, items, and accounting reports.
 - [references/external.md](references/external.md) — one-company-at-a-time external-user boundaries.
 - [references/custom-views.md](references/custom-views.md) — public-page editing and preview workflow.
 

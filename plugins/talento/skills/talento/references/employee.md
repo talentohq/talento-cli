@@ -35,6 +35,12 @@ subset, and the live result decides the boundary.
 - `talento projects delete` returns a preview. Nothing is deleted until `talento action confirm`.
   An ambiguous name previews nothing.
 - Project tasks (`talento tasks …`) belong to a project. They are not goal checklists.
+  `talento tasks list-employee-tasks` defaults to active tasks (excluding completed and postponed);
+  pass `--status completed` or `--status postponed` when asked for those.
+- `talento messages create` posts a discussion message on a record the caller can already open
+  (`chat_room`, `article`, `idea`, `assignment`, `boarding_action`, `candidate`, `customer`, `goal`,
+  `opportunity`, `project`, `task`, or `training_need`). Prefer `--find-by-name` unless a previous
+  tool returned `--target-id`. It is not a goal status update (`talento goals status-update`).
 - If the user named the project, pass `--project-name` on `talento tasks create-task`. If they did
   not, list projects first. Never ask for an id.
 - Goal actions (`talento goals list-actions|create-action|update-action|delete-action`) are
@@ -63,7 +69,8 @@ subset, and the live result decides the boundary.
   `talento evaluations update`. Those commands replace the whole audience. Sales invoices stay on
   the invoice commands.
 - Use names and the returned context to update the intended record; resolve ambiguity first.
-- Treat training visibility and authoring commands as server-authoritative. An employee may be able
-  to discover or take training without being allowed to author it.
+- Treat training visibility, events, and authoring commands as server-authoritative. An employee
+  may be able to discover courses or events without being allowed to author them. See
+  [trainings.md](trainings.md) for course, event, participant, and training-plan workflows.
 
 For any write, follow the state rules in [core.md](core.md).

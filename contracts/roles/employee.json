@@ -2,7 +2,7 @@
   "contract_version": 1,
   "role": "employee",
   "captured_at": null,
-  "snapshot_sha256": "2bf2c0e6db636c93e9a868c81e6577afaf8022cfad4708295f2dbfcb0a369d01",
+  "snapshot_sha256": "47be1a2e6a72e98c693d272ef292ab02abab77ca73a68411ccf71e929f49a6cf",
   "tenant": "staging-company-a",
   "modules": ["self-service"],
   "representative_tools": ["get_employee_current_activity", "create_absence", "create_expense", "list_employee_tasks", "list_personal_todos", "list_trainings"],
